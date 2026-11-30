@@ -9,6 +9,11 @@ environment {
         MAVEN_OPTS = "-Dmaven.repo.local=/tmp/.m2/repository"
     }
     stages {
+        stage('hello') {
+            steps {
+                echio "hello world"
+            }
+        }
         stage('Build') {
             steps {
                 sh 'mvn -B -DskipTests clean package'
